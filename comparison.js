@@ -23,15 +23,15 @@ export function compareRows(a, b, tick) {
       index,
       ...(axes.map(axis => frame[axis].toFixed(3))),
       frame.yaw.toFixed(2) + '° / ' + frame.pitch.toFixed(2) + '°',
-      Math.hypot(velocity[0], velocity[2]).toFixed(3) + (sample.velocity ? '' : ' (estimée)'),
-      frame.ground ? 'Au sol' : 'En l’air',
-      frame.sneak ? 'Oui' : 'Non',
-      sample.inputs ? ['↑', '↓', '←', '→', 'Saut', 'Accroupi', 'Sprint', 'Clic G', 'Clic D', 'Clic milieu']
-        .filter((_, bit) => inputs & (1 << bit)).join(' ') || 'Aucune' : 'Non enregistré'
+      Math.hypot(velocity[0], velocity[2]).toFixed(3) + (sample.velocity ? '' : ' (estimated)'),
+      frame.ground ? 'On ground' : 'In the air',
+      frame.sneak ? 'Yes' : 'No',
+      sample.inputs ? ['↑', '↓', '←', '→', 'Jump', 'Sneaking', 'Sprint', 'LMB', 'RMB', 'MMB']
+        .filter((_, bit) => inputs & (1 << bit)).join(' ') || 'None' : 'Not recorded'
     ];
   };
   const valuesA = values(a), valuesB = values(b);
-  return ['Tick', 'X', 'Y', 'Z', 'Rotation / inclinaison', 'Vitesse horizontale (bloc/tick)',
-    'État', 'Accroupi', 'Entrées'].map((label, index) => [label, valuesA[index], valuesB[index]]);
+  return ['Tick', 'X', 'Y', 'Z', 'Yaw / pitch', 'Horizontal speed (blocks/tick)',
+    'State', 'Sneaking', 'Inputs'].map((label, index) => [label, valuesA[index], valuesB[index]]);
 
 }

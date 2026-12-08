@@ -135,7 +135,7 @@ export function createPlayer(recording) {
     });
     if (!list.children.length) {
       const item = document.createElement('li');
-      item.textContent = 'Aucun saut repéré dans cet enregistrement.';
+      item.textContent = 'No jumps detected in this recording.';
       list.append(item);
     }
     jumps.showModal();
@@ -238,7 +238,7 @@ export function createPlayer(recording) {
   setMode();
   function setPlaying(value) {
     playing = value;
-    play.textContent = playing ? 'Pause' : tick >= last ? 'Rejouer' : 'Lecture';
+    play.textContent = playing ? 'Pause' : tick >= last ? 'Replay' : 'Play';
     tools[1].querySelector('span').textContent = playing ? 'Ⅱ' : tick >= last ? '↻' : '▶';
     tools[1].setAttribute('aria-label', play.textContent);
   }
@@ -322,10 +322,10 @@ export function createPlayer(recording) {
       updateTag(mainGhost, recording, index);
       const sample = legacyPhase ? next : frame;
       const velocity = sample.velocity?.map(n => n.toFixed(3)).join(' / ');
-      const active = ['↑', '↓', '←', '→', 'Saut', 'Sneak', 'Sprint', 'LMB', 'RMB', 'MMB']
+      const active = ['↑', '↓', '←', '→', 'Jump', 'Sneak', 'Sprint', 'LMB', 'RMB', 'MMB']
         .filter((_, bit) => ((sample.inputs?.[0] ?? 0) | (sample.inputs?.[1] ?? 0)) & (1 << bit));
       byId('telemetry').textContent = 'Tick ' + index + ' · ' + coordsA.textContent +
-        (velocity ? ' · Vélocité ' + velocity + ' · ' + (active.join(' ') || 'Aucune entrée') : '');
+        (velocity ? ' · Velocity ' + velocity + ' · ' + (active.join(' ') || 'No inputs') : '');
       renderKeys('a', sample);
       if (reference) {
         const sampleB = reference.frames[Math.min(index + Number(reference.legacyPhase), reference.frames.length - 1)];
@@ -335,7 +335,7 @@ export function createPlayer(recording) {
         coordsB.textContent = coords(frameB);
         anglesB.textContent = angles(frameB);
         renderRows(byId('comparison-data'), compareRows(recording, reference, index));
-        byId('comparison-distance').textContent = 'Distance entre les joueurs : ' + position.distanceTo(refPosition).toFixed(2) + ' blocs';
+        byId('comparison-distance').textContent = 'Distance between players: ' + position.distanceTo(refPosition).toFixed(2) + ' blocks';
       }
       displayed = index;
     }
@@ -379,13 +379,13 @@ export function createPlayer(recording) {
     const a = takeoffs(frames), b = takeoffs(data.frames);
     const sec = t => t === undefined ? '—' : (t / 20).toFixed(2) + ' s';
     byId('comparison-summary').textContent = 'A : ' + sec(frames.length - 1) + ' · B : ' +
-      sec(data.frames.length - 1) + ' · Le replay le plus court garde sa dernière pose.';
+      sec(data.frames.length - 1) + ' · The shorter replay holds its last pose.';
     renderRows(byId('comparison-jumps'), Array.from({length: Math.max(a.length, b.length)}, (_, i) =>
       [i + 1, sec(a[i]), sec(b[i]), a[i] === undefined || b[i] === undefined ? '—' : sec(b[i] - a[i])]));
   }
   function updateTag(model, data, index) {
     const previous = model.jumps.findLast(tick => tick <= index);
-    const name = data.identity?.name || 'Joueur ' + model.key.toUpperCase();
+    const name = data.identity?.name || 'Player ' + model.key.toUpperCase();
     model.tag.textContent = name;
     if (previous !== undefined) {
       const z = Math.abs(data.frames[previous].z);

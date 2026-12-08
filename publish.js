@@ -5,7 +5,7 @@ import {decodeReplay} from './replay.js';
 const limit = 4 * 1024 ** 2;
 
 export async function handler(req, res) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error: 'Stockage des replays indisponible.'});
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error: 'Replay storage is unavailable.'});
   try {
     if (req.method === 'GET') {
       const {id} = req.query;
@@ -26,20 +26,20 @@ export async function handler(req, res) {
     let size = 0;
     for await (const chunk of req) {
       size += chunk.length;
-      if (size > limit) return res.status(413).json({error: 'Publication limitée à 4 Mio.'});
+      if (size > limit) return res.status(413).json({error: 'Published replays must be 4 MiB or smaller.'});
       chunks.push(chunk);
     }
     const bytes = Buffer.concat(chunks);
     try {
       await decodeReplay(bytes);
     } catch {
-      return res.status(400).json({error: 'Archive BridgeTap invalide.'});
+      return res.status(400).json({error: 'Invalid BridgeTap archive.'});
     }
     const id = randomUUID();
     await put('replays/' + id, bytes, {access: 'private', contentType: 'application/octet-stream'});
     return res.status(201).json({id});
   } catch (error) {
     console.error('Replay storage:', error.name);
-    return res.status(502).json({error: 'Échec de l’accès au stockage.'});
+    return res.status(502).json({error: 'Could not access replay storage.'});
   }
 }

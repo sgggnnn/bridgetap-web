@@ -16,7 +16,7 @@ async function setup(id) {
   const fullscreenStatus = byId('fullscreen-status');
   const updateFullscreen = () => {
     const active = document.fullscreenElement === viewport;
-    fullscreen.textContent = active ? 'Quitter le plein écran' : 'Plein écran';
+    fullscreen.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
     fullscreen.setAttribute('aria-pressed', String(active));
   };
   document.addEventListener('fullscreenchange', updateFullscreen);
@@ -26,7 +26,7 @@ async function setup(id) {
       if (document.fullscreenElement === viewport) await document.exitFullscreen();
       else await viewport.requestFullscreen();
     } catch {
-      fullscreenStatus.textContent = 'Le plein écran est indisponible dans ce navigateur.';
+      fullscreenStatus.textContent = 'Fullscreen is unavailable in this browser.';
       fullscreenStatus.hidden = false;
     }
   };
@@ -36,7 +36,7 @@ async function setup(id) {
 
   async function load(source, local) {
     const current = ++generation;
-    status('Chargement du replay…');
+    status('Loading replay…');
     try {
       const file = await source();
       const data = await decodeReplay(file);
@@ -51,19 +51,19 @@ async function setup(id) {
       consent.checked = false;
       byId('consentLabel').hidden = publish.hidden = !local;
       link.hidden = true;
-      status(data.truncated ? 'Cet enregistrement est tronqué.' : '');
+      status(data.truncated ? 'This recording is incomplete.' : '');
       updatePublish();
     } catch (error) {
       if (current !== generation) return;
       if (!player) byId('player').hidden = true;
-      status(error instanceof RangeError ? 'Archive BridgeTap tronquée ou invalide.' : error.message);
+      status(error instanceof RangeError ? 'Incomplete or invalid BridgeTap archive.' : error.message);
     }
   }
 
   byId('file').onchange = event => {
     const file = event.target.files[0];
     if (file) load(async () => {
-      if (file.size > 10 * 1024 ** 2) throw new Error('Archive limitée à 10 Mio.');
+      if (file.size > 10 * 1024 ** 2) throw new Error('Replay archives must be 10 MiB or smaller.');
       return new Uint8Array(await file.arrayBuffer());
     }, true);
   };
@@ -86,17 +86,17 @@ async function setup(id) {
     const target = player;
     const request = ++referenceRequest;
     if (!file || !target) return;
-    referenceStatus.textContent = 'Chargement du replay B…';
+    referenceStatus.textContent = 'Loading replay B…';
     try {
-      if (file.size > 10 * 1024 ** 2) throw new Error('Archive limitée à 10 Mio.');
+      if (file.size > 10 * 1024 ** 2) throw new Error('Replay archives must be 10 MiB or smaller.');
       const data = await decodeReplay(new Uint8Array(await file.arrayBuffer()));
       if (request !== referenceRequest || player !== target) return;
       target.setReference(data);
       removeReference.hidden = false;
-      referenceStatus.textContent = data.truncated ? 'Le replay B est tronqué.' : '';
+      referenceStatus.textContent = data.truncated ? 'Replay B is incomplete.' : '';
     } catch (error) {
       if (request === referenceRequest && player === target) {
-        referenceStatus.textContent = error instanceof RangeError ? 'Archive B invalide.' : error.message;
+        referenceStatus.textContent = error instanceof RangeError ? 'Invalid replay B archive.' : error.message;
       }
     }
   };
@@ -104,18 +104,18 @@ async function setup(id) {
     const current = generation;
     publishing = true;
     updatePublish();
-    status('Publication du replay…');
+    status('Publishing replay…');
     try {
       const response = await fetch('/api/replay', {
         method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: bytes
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.id) throw new Error(result.error || 'Publication indisponible.');
+      if (!response.ok || !result.id) throw new Error(result.error || 'Publishing is unavailable.');
       if (current !== generation) return;
       link.href = '/replay/' + result.id;
       link.textContent = link.href;
       link.hidden = false;
-      status('Replay publié. Tu peux partager ce lien.');
+      status('Replay published. Share this link with your friends.');
     } catch (error) {
       if (current === generation) status(error.message);
     } finally {
@@ -125,7 +125,7 @@ async function setup(id) {
   };
   if (id) await load(async () => {
     const response = await fetch('/api/replay?id=' + id);
-    if (!response.ok) throw new Error(response.status === 404 ? 'Replay introuvable.' : 'Replay indisponible.');
+    if (!response.ok) throw new Error(response.status === 404 ? 'Replay not found.' : 'Replay is unavailable.');
     return new Uint8Array(await response.arrayBuffer());
   }, false);
 }

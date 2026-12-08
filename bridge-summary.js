@@ -55,7 +55,7 @@ export function bridgeSummary(data) {
     anchor = tick;
     previous = coord;
     const delta = Number.isNaN(change) ? '+.n/a' : sign + '.' + digits(Math.abs(change));
-    return {tick, text: '§b» Saut #' + (index + 1) + ' : §e.' + digits(coord) +
+    return {tick, text: '§b» Jump #' + (index + 1) + ': §e.' + digits(coord) +
       (change < 0 ? ' §c' : ' §a') + delta + ' §7(' + elapsed + 't)'};
   });
   return {axis, end, rows, jumps: summary.jumps ?? jumps.length,
@@ -72,9 +72,9 @@ export function createBridgeOverlay(root, data, prefix = '') {
   root.replaceChildren(header, list);
   return tick => {
     const finished = tick >= info.end;
-    const status = finished ? {SUCCESS:'Réussi', FAILED:'Raté'}[info.status] ?? 'Replay' : 'Replay';
+    const status = finished ? {SUCCESS:'Success', FAILED:'Failed'}[info.status] ?? 'Replay' : 'Replay';
     header.textContent = prefix + status + ' ' + (finished ? info.time : tick / 20).toFixed(2) + ' s · ' +
-      info.jumps + ' saut' + (info.jumps === 1 ? '' : 's') + ' · axe ' + info.axis;
+      info.jumps + ' jump' + (info.jumps === 1 ? '' : 's') + ' · Axis ' + info.axis;
     elements.forEach((element, index) => { element.hidden = info.rows[index].tick > tick; });
     list.scrollTop = list.scrollHeight;
   };

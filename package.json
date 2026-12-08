@@ -1,7 +1,7 @@
 {
   "name": "bridgetap-web",
   "version": "1.0.0",
-  "description": "Lecteur web de replays BridgeTap",
+  "description": "BridgeTap 3D replay player and sharing site",
   "scripts": {
     "dev": "vite",
     "build": "vite build"

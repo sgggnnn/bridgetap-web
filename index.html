@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Analyse et partage tes replays de bridging avec BridgeTap.">
-  <title>BridgeTap — Replays de bridging</title>
+  <meta name="description" content="Review and share your bridging replays with BridgeTap.">
+  <title>BridgeTap — Bridging Replays</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/main.js"></script>
 </head>
@@ -16,23 +16,23 @@
   <main>
     <section id="home">
       <div class="hero">
-        <p class="eyebrow">MOD CLIENT · MINECRAFT 1.8.9</p>
-        <h1>Revois chaque saut.</h1>
-        <p>Enregistre tes runs de bridging, analyse tes placements et partage tes replays avec un lien.</p>
-        <div class="actions"><a class="primary" href="/replay">Ouvrir un replay ↗</a>
-          <a class="secondary" href="https://github.com/sgggnnn/bridgetap/releases/latest">Télécharger le mod</a></div>
+        <p class="eyebrow">CLIENT MOD · MINECRAFT 1.8.9</p>
+        <h1>Replay every jump.</h1>
+        <p>Record your bridging runs, review your block placements, and share replays with a link.</p>
+        <div class="actions"><a class="primary" href="/replay">Open a replay ↗</a>
+          <a class="secondary" href="https://github.com/sgggnnn/bridgetap/releases/latest">Download the mod</a></div>
       </div>
-      <figure><img src="/bridge.jpg" alt="Un replay BridgeTap en cours de lecture dans Minecraft"><figcaption>Le lecteur de replays dans le mod BridgeTap.</figcaption></figure>
+      <figure><img src="/bridge.jpg" alt="A BridgeTap replay playing in Minecraft"><figcaption>The in-game BridgeTap replay player.</figcaption></figure>
     </section>
     <section id="replay" hidden>
-      <h1>Lecteur de replays</h1>
-      <label class="upload">Ouvrir un fichier .btreplay <input type="file" id="file" accept=".btreplay"></label>
+      <h1>Replay player</h1>
+      <label class="upload">Open a .btreplay file <input type="file" id="file" accept=".btreplay"></label>
       <p id="status" role="status"></p>
       <div id="player" hidden>
         <div class="viewport" id="replay-viewport">
-          <div id="stage" aria-label="Scène 3D du replay"></div>
+          <div id="stage" aria-label="3D replay scene"></div>
           <div class="replay-left-hud">
-          <div class="coordinates-hud" aria-label="Coordonnées et angles enregistrés">
+          <div class="coordinates-hud" aria-label="Recorded coordinates and angles">
             <div class="coordinates-row">
               <strong class="replay-a">A</strong>
               <div><div id="coords-a"></div><div class="recorded-angles" id="angles-a"></div></div>
@@ -42,77 +42,77 @@
               <div><div id="coords-b"></div><div class="recorded-angles" id="angles-b"></div></div>
             </div>
           </div>
-          <div class="keystrokes" aria-label="Touches enregistrées">
+          <div class="keystrokes" aria-label="Recorded inputs">
             <div class="key-panel" id="keys-a">
-              <strong class="replay-a">A</strong><small class="key-missing" hidden>Touches non enregistrées</small>
-              <div class="key-grid"><span class="key-forward" data-bit="0">Z</span><span data-bit="2">Q</span><span data-bit="1">S</span><span data-bit="3">D</span>
-                <span class="key-jump" data-bit="4">Espace</span><span class="key-click" data-bit="7">Clic G</span><span class="key-click" data-bit="8">Clic D</span></div>
+              <strong class="replay-a">A</strong><small class="key-missing" hidden>No input data recorded</small>
+              <div class="key-grid"><span class="key-forward" data-bit="0">W</span><span data-bit="2">A</span><span data-bit="1">S</span><span data-bit="3">D</span>
+                <span class="key-jump" data-bit="4">Space</span><span class="key-click" data-bit="7">LMB</span><span class="key-click" data-bit="8">RMB</span></div>
             </div>
             <div class="key-panel" id="keys-b" hidden>
-              <strong class="replay-b">B</strong><small class="key-missing" hidden>Touches non enregistrées</small>
-              <div class="key-grid"><span class="key-forward" data-bit="0">Z</span><span data-bit="2">Q</span><span data-bit="1">S</span><span data-bit="3">D</span>
-                <span class="key-jump" data-bit="4">Espace</span><span class="key-click" data-bit="7">Clic G</span><span class="key-click" data-bit="8">Clic D</span></div>
+              <strong class="replay-b">B</strong><small class="key-missing" hidden>No input data recorded</small>
+              <div class="key-grid"><span class="key-forward" data-bit="0">W</span><span data-bit="2">A</span><span data-bit="1">S</span><span data-bit="3">D</span>
+                <span class="key-jump" data-bit="4">Space</span><span class="key-click" data-bit="7">LMB</span><span class="key-click" data-bit="8">RMB</span></div>
             </div>
           </div>
-          <div class="bridge-summaries" aria-label="Résumé du bridge">
+          <div class="bridge-summaries" aria-label="Bridge summary">
             <section id="bridge-summary-a"></section>
             <section id="bridge-summary-b" hidden></section>
           </div>
           </div>
           <div class="replay-hud">
             <div class="viewport-actions">
-              <button type="button" id="fly">Activer le vol</button>
-              <button type="button" id="fullscreen" aria-pressed="false">Plein écran</button>
+              <button type="button" id="fly">Enable free flight</button>
+              <button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button>
             </div>
-            <span id="cursor-hint" class="viewport-status" hidden>Molette ou 1–9 : choisir · Clic : utiliser · Tab : curseur</span>
+            <span id="cursor-hint" class="viewport-status" hidden>Scroll or press 1–9 to select · Click to use · Tab to release cursor</span>
             <span id="fullscreen-status" class="viewport-status" role="status" hidden></span>
-            <div id="hotbar-time" class="hotbar-time" aria-label="Temps du replay"></div>
-            <div class="hotbar" role="group" aria-label="Outils du replay">
-              <button type="button" data-slot="1" title="Reculer" aria-label="Reculer"><small>1</small><span aria-hidden="true">◀</span></button>
-              <button type="button" data-slot="2" title="Lecture" aria-label="Lecture"><small>2</small><span aria-hidden="true">▶</span></button>
-              <button type="button" data-slot="3" title="Avancer" aria-label="Avancer"><small>3</small><span aria-hidden="true">▶</span></button>
-              <button type="button" data-slot="4" title="Changer la vitesse" aria-label="Changer la vitesse"><small>4</small><span aria-hidden="true">1×</span></button>
-              <button type="button" data-slot="5" title="Voir les sauts" aria-label="Voir les sauts"><small>5</small><span aria-hidden="true">⚑</span></button>
+            <div id="hotbar-time" class="hotbar-time" aria-label="Replay time"></div>
+            <div class="hotbar" role="group" aria-label="Replay tools">
+              <button type="button" data-slot="1" title="Skip backward" aria-label="Skip backward"><small>1</small><span aria-hidden="true">◀</span></button>
+              <button type="button" data-slot="2" title="Play" aria-label="Play"><small>2</small><span aria-hidden="true">▶</span></button>
+              <button type="button" data-slot="3" title="Skip forward" aria-label="Skip forward"><small>3</small><span aria-hidden="true">▶</span></button>
+              <button type="button" data-slot="4" title="Change playback speed" aria-label="Change playback speed"><small>4</small><span aria-hidden="true">1×</span></button>
+              <button type="button" data-slot="5" title="View jumps" aria-label="View jumps"><small>5</small><span aria-hidden="true">⚑</span></button>
               <span class="empty"></span><span class="empty"></span><span class="empty"></span>
-              <button type="button" data-slot="9" title="Quitter le replay" aria-label="Quitter le replay"><small>9</small><span aria-hidden="true">⏻</span></button>
+              <button type="button" data-slot="9" title="Exit replay" aria-label="Exit replay"><small>9</small><span aria-hidden="true">⏻</span></button>
             </div>
           </div>
-          <dialog id="jumps"><form method="dialog"><button>Fermer</button></form>
-            <h2>Sauts repérés</h2><ol id="jump-list"></ol>
+          <dialog id="jumps"><form method="dialog"><button>Close</button></form>
+            <h2>Detected jumps</h2><ol id="jump-list"></ol>
           </dialog>
         </div>
         <div class="controls">
-          <button id="play">Lecture</button><button id="previous" title="Tick précédent">−1</button>
-          <button id="next" title="Tick suivant">+1</button>
-          <input id="seek" type="range" min="0" value="0" step="1" aria-label="Position dans le replay">
+          <button id="play">Play</button><button id="previous" title="Previous tick">−1</button>
+          <button id="next" title="Next tick">+1</button>
+          <input id="seek" type="range" min="0" value="0" step="1" aria-label="Replay position">
           <output id="time"></output>
-          <select id="speed" aria-label="Vitesse"><option>.25</option><option>.5</option><option selected>1</option><option>2</option><option>4</option></select>
-          <select id="camera" aria-label="Caméra"><option value="orbit">Orbite</option><option value="pov">Première personne</option><option value="free">Caméra libre</option></select>
-          <label><input id="loop" type="checkbox"> Boucle</label>
-          <button id="loop-a" title="Définir le début de la boucle au tick courant">A</button>
-          <button id="loop-b" title="Définir la fin de la boucle au tick courant">B</button>
+          <select id="speed" aria-label="Playback speed"><option>.25</option><option>.5</option><option selected>1</option><option>2</option><option>4</option></select>
+          <select id="camera" aria-label="Camera"><option value="orbit">Orbit</option><option value="pov">First person</option><option value="free">Free camera</option></select>
+          <label><input id="loop" type="checkbox"> Loop</label>
+          <button id="loop-a" title="Set loop start at the current tick">A</button>
+          <button id="loop-b" title="Set loop end at the current tick">B</button>
         </div>
-        <p class="hint">En vol, regarde avec la souris et déplace-toi avec ZQSD ou WASD. Espace monte, Maj descend, Ctrl accélère. Tab ou E libère le curseur pour utiliser les boutons. Choisis un outil avec la molette ou les touches 1–9 et utilise-le par clic gauche, clic droit ou Entrée. Clique sur le joueur pour passer à sa vue. Maj te rend la caméra libre.</p>
+        <p class="hint">In free flight, look around with the mouse and move with WASD or ZQSD. Press Space to rise, Shift to descend, and Ctrl to fly faster. Press Tab or E to release the cursor. Select a tool with the mouse wheel or keys 1–9, then click or press Enter to use it. Click the player to enter first-person view. Press Shift to return to the free camera.</p>
         <output id="telemetry"></output>
-        <section class="comparison" aria-label="Comparer les replays">
-          <label>Comparer avec un replay B <input id="reference-file" type="file" accept=".btreplay"></label>
-          <button type="button" id="remove-reference" hidden>Retirer B</button>
+        <section class="comparison" aria-label="Compare replays">
+          <label>Open replay B for comparison <input id="reference-file" type="file" accept=".btreplay"></label>
+          <button type="button" id="remove-reference" hidden>Remove replay B</button>
           <p id="reference-status" role="status"></p>
           <div id="comparison-results" hidden>
-            <p><span class="replay-a">A · décor et placements</span> <span class="replay-b">B · joueur de référence</span></p>
-            <label><input id="align-reference" type="checkbox" checked> Aligner les départs et les directions</label>
+            <p><span class="replay-a">A · World and block placements</span> <span class="replay-b">B · Reference player</span></p>
+            <label><input id="align-reference" type="checkbox" checked> Align starting positions and directions</label>
             <p id="comparison-summary"></p>
-            <table><thead><tr><th scope="col">Mesure au tick courant</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+            <table><thead><tr><th scope="col">Current tick data</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
               <tbody id="comparison-data"></tbody></table>
             <output id="comparison-distance"></output>
-            <details><summary>Comparer les sauts</summary>
-              <table><thead><tr><th scope="col">Saut</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Écart B − A</th></tr></thead>
+            <details><summary>Compare jumps</summary>
+              <table><thead><tr><th scope="col">Jump</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Difference B − A</th></tr></thead>
                 <tbody id="comparison-jumps"></tbody></table>
             </details>
           </div>
         </section>
-        <div class="share"><label id="consentLabel"><input id="consent" type="checkbox"> J’accepte de rendre ce fichier accessible via le lien. Pour partager un replay anonymisé, ouvre les détails du replay dans le mod et choisis « Partager le replay ».</label>
-          <button id="publish" disabled>Publier le replay</button><a id="link" hidden></a></div>
+        <div class="share"><label id="consentLabel"><input id="consent" type="checkbox"> Anyone with the link can access this file. To publish an anonymized replay, use the sharing option in the mod's replay details.</label>
+          <button id="publish" disabled>Publish replay</button><a id="link" hidden></a></div>
       </div>
     </section>
   </main>

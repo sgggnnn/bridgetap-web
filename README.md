@@ -1,24 +1,24 @@
 # BridgeTap Web
 
-Site en français du [mod BridgeTap](https://github.com/sgggnnn/bridgetap) pour Minecraft 1.8.9. Le lecteur ouvre les fichiers `.btreplay`, affiche les replays en 3D et permet de comparer deux runs sur la même timeline.
+Website for the [BridgeTap mod](https://github.com/sgggnnn/bridgetap) for Minecraft 1.8.9. The 3D player opens `.btreplay` files and lets you compare two runs on the same timeline.
 
-## Lancer le site en local
+## Run locally
 
-Avec Node.js 24 :
+With Node.js 24:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Ouvre la page `/replay` pour lire un fichier local. La commande `npm run build` produit le site dans `dist`.
+Open `/replay` to watch a local file. Run `npm run build` to build the site into `dist`.
 
-## Déployer sur Vercel
+## Deploy on Vercel
 
-1. Importe ce dépôt dans Vercel avec la racine du dépôt comme **Root Directory**. Vercel utilise la configuration Vite dans `vercel.json`.
-2. Crée un stockage **Vercel Blob privé** et connecte-le au projet. La fonction de publication utilise la variable `BLOB_READ_WRITE_TOKEN`.
-3. Associe `bridgetap.com` au projet pour que le bouton de publication du mod puisse l'utiliser.
+1. Import this repository into Vercel. Use the repository root as the **Root Directory**. Vercel picks up the Vite configuration from `vercel.json`.
+2. Connect a **private Vercel Blob** store to the project. The publishing API uses `BLOB_READ_WRITE_TOKEN`.
+3. Connect `bridgetap.com` to the project so the mod's Publish button can reach it.
 
-Un replay publié reçoit une adresse `/replay/<id>`. Toute personne qui possède le lien peut lire le fichier. La publication accepte les archives `.btreplay` jusqu’à 4 Mio.
+Published replays get a URL at `/replay/<id>`. Anyone with the link can watch the replay. The API accepts `.btreplay` archives up to 4 MiB.
 
-Le code BridgeTap est sous licence [GPL-3.0-only](LICENSE). Les textures issues du pack « 1.14 Default Textures for 1.8 » et les bibliothèques tierces conservent leurs droits respectifs.
+BridgeTap code is licensed under [GPL-3.0-only](LICENSE). Textures from the 1.14 Default Textures for 1.8 pack and third-party libraries retain their respective rights and licenses.

@@ -114,8 +114,21 @@
               <tbody id="comparison-data"></tbody></table>
             <output id="comparison-distance"></output>
             <details><summary>Compare jumps</summary>
-              <table><thead><tr><th scope="col">Jump</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Difference B − A</th></tr></thead>
-                <tbody id="comparison-jumps"></tbody></table>
+              <p class="hint">Momentum is the three decimal digits of Z at takeoff. CPS and keys are recorded at takeoff. Yaw and pitch are from one tick before takeoff.</p>
+              <div class="jump-table">
+                <table><thead><tr><th scope="col">Jump</th><th scope="col">A time</th><th scope="col">B time</th><th scope="col">Time difference B − A</th>
+                  <th scope="col">Momentum (Z)</th><th scope="col">CPS (L / R / M)</th><th scope="col">Yaw / pitch (−1 tick)</th><th scope="col">Keys at takeoff</th></tr></thead>
+                  <tbody id="comparison-jumps"></tbody></table>
+              </div>
+              <p id="no-comparison-jumps" hidden>No jumps detected in either replay.</p>
+              <div class="jump-chart-legend"><span class="replay-a">Replay A · solid</span><span class="replay-b">Replay B · dashed</span></div>
+              <div class="jump-charts">
+                <figure><figcaption>Momentum by jump</figcaption><div id="momentum-chart"></div></figure>
+                <figure><figcaption>CPS by jump</figcaption>
+                  <label>Mouse button <select id="cps-button"><option value="0">Left click</option><option value="1" selected>Right click</option><option value="2">Middle click</option></select></label>
+                  <div id="cps-chart"></div>
+                </figure>
+              </div>
             </details>
           </div>
         </section>

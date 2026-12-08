@@ -5,7 +5,8 @@ import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js'
 import {createBlockScene} from './block-scene.js';
 import {createSkin} from './replay-skin.js';
 import {createBridgeOverlay} from './bridge-summary.js';
-import {compareRows, quarterTurn, takeoffs} from './comparison.js';
+import {renderJumpComparison} from './jump-comparison.js';
+import {compareRows, momentum, quarterTurn, takeoffs} from './comparison.js';
 const radians = Math.PI / 180;
 const byId = id => document.getElementById(id);
 const mix = THREE.MathUtils.lerp;
@@ -376,20 +377,17 @@ export function createPlayer(recording) {
     refresh = true;
     if (!data) return;
     turn = quarterTurn(frames, data.frames);
-    const a = takeoffs(frames), b = takeoffs(data.frames);
     const sec = t => t === undefined ? '—' : (t / 20).toFixed(2) + ' s';
     byId('comparison-summary').textContent = 'A : ' + sec(frames.length - 1) + ' · B : ' +
       sec(data.frames.length - 1) + ' · The shorter replay holds its last pose.';
-    renderRows(byId('comparison-jumps'), Array.from({length: Math.max(a.length, b.length)}, (_, i) =>
-      [i + 1, sec(a[i]), sec(b[i]), a[i] === undefined || b[i] === undefined ? '—' : sec(b[i] - a[i])]));
+    renderJumpComparison(recording, data, renderRows);
   }
   function updateTag(model, data, index) {
     const previous = model.jumps.findLast(tick => tick <= index);
     const name = data.identity?.name || 'Player ' + model.key.toUpperCase();
     model.tag.textContent = name;
     if (previous !== undefined) {
-      const z = Math.abs(data.frames[previous].z);
-      const fraction = Math.round((z % 1) * 1000) % 1000;
+      const fraction = momentum(data.frames[previous].z);
       model.tag.textContent += ' · ' + String(fraction).padStart(3, '0');
     }
   }

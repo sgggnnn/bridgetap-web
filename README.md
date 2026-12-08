@@ -17,7 +17,7 @@ Open `/replay` to watch a local file. Run `npm run build` to build the site into
 
 1. Import this repository into Vercel. Use the repository root as the **Root Directory**. Vercel picks up the Vite configuration from `vercel.json`.
 2. Connect a **private Vercel Blob** store to the project. The publishing API uses `BLOB_READ_WRITE_TOKEN`.
-3. The in-game Publish button currently uses [bridgetap-web.vercel.app](https://bridgetap-web.vercel.app). If you change the public URL, update the mod’s publishing endpoint too.
+3. The in-game Publish button currently uses [bridgetap.vercel.app](https://bridgetap.vercel.app). If you change the public URL, update the mod’s publishing endpoint too.
 
 Published replays get a URL at `/replay/<id>`. Anyone with the link can watch the replay. The API accepts `.btreplay` archives up to 4 MiB.
 

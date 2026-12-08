@@ -22,6 +22,15 @@ export default async function handler(req, res) {
     const title = outcome + ' · ' + duration.toFixed(2) + ' s';
     const description = [jumps, axis, 'Watch this interactive 3D replay in your browser.'].filter(Boolean).join(' · ');
     const url = origin + '/replay/' + id;
+    const componentEmbed = JSON.stringify({component: {
+      type: 17,
+      accent_color: 0x70e8da,
+      components: [
+        {type: 10, content: '## BridgeTap · ' + title + '\n' + description},
+        {type: 12, items: [{media: {url: origin + '/bridge.jpg'}, description: 'BridgeTap replay player'}]},
+        {type: 1, components: [{type: 2, style: 5, label: 'Open 3D player', url}]}
+      ]
+    }});
     const tags = {
       'og:type':'website',
       'og:site_name':'BridgeTap',
@@ -38,6 +47,7 @@ export default async function handler(req, res) {
     return res.status(200).send(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${escape(title)} | BridgeTap</title>
 ${meta}
+<script id="discord:component-embed" type="application/json">${componentEmbed}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#70e8da">
 </head><body><a href="${escape(url)}">Watch the replay on BridgeTap</a></body></html>`);

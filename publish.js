@@ -5,7 +5,7 @@ import {decodeReplay} from './replay.js';
 const limit = 4 * 1024 ** 2;
 
 export async function handler(req, res) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error: 'Replay storage is unavailable.'});
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error: 'Publishing is unavailable because replay storage is not connected.'});
   try {
     if (req.method === 'GET') {
       const {id} = req.query;

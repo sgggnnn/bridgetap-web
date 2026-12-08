@@ -112,7 +112,8 @@
           </div>
         </section>
         <div class="share"><label id="consentLabel"><input id="consent" type="checkbox"> Anyone with the link can access this file. To publish an anonymized replay, use the sharing option in the mod's replay details.</label>
-          <button id="publish" disabled>Publish replay</button><a id="link" hidden></a></div>
+          <button id="publish" disabled aria-describedby="publish-status">Publish replay</button><a id="link" hidden></a>
+          <p id="publish-status" role="status" hidden></p></div>
       </div>
     </section>
   </main>

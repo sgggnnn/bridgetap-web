@@ -2,6 +2,8 @@ import {decodeReplay} from './replay.js';
 
 const byId = id => document.getElementById(id);
 const status = message => { byId('status').textContent = message; };
+const MAX_PUBLISH_SIZE = 4 * 1024 ** 2;
+const REPLAY_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const route = location.pathname.match(/^\/replay(?:\/([a-f0-9-]{36}))?\/?$/);
 if (route) {
   byId('home').hidden = true;
@@ -31,8 +33,22 @@ async function setup(id) {
     }
   };
   const consent = byId('consent'), publish = byId('publish'), link = byId('link');
-  const updatePublish = () => { publish.disabled = !bytes || !consent.checked || publishing; };
-  consent.onchange = updatePublish;
+  const publishStatus = byId('publish-status');
+  const showPublishStatus = message => {
+    publishStatus.textContent = message;
+    publishStatus.hidden = !message;
+  };
+  const updatePublish = () => {
+    publish.disabled = !bytes || bytes.length > MAX_PUBLISH_SIZE || !consent.checked || publishing;
+    publish.textContent = publishing ? 'Publishing…' : 'Publish replay';
+  };
+  function explainPublish() {
+    showPublishStatus(!bytes ? '' : bytes.length > MAX_PUBLISH_SIZE
+      ? 'This file can be played locally, but published replays must be 4 MiB or smaller.'
+      : !consent.checked ? 'Confirm that anyone with the link can access this replay to enable publishing.' : '');
+    updatePublish();
+  }
+  consent.onchange = explainPublish;
 
   async function load(source, local) {
     const current = ++generation;
@@ -52,7 +68,7 @@ async function setup(id) {
       byId('consentLabel').hidden = publish.hidden = !local;
       link.hidden = true;
       status(data.truncated ? 'This recording is incomplete.' : '');
-      updatePublish();
+      explainPublish();
     } catch (error) {
       if (current !== generation) return;
       if (!player) byId('player').hidden = true;
@@ -104,20 +120,29 @@ async function setup(id) {
     const current = generation;
     publishing = true;
     updatePublish();
-    status('Publishing replay…');
+    showPublishStatus('Uploading replay…');
     try {
       const response = await fetch('/api/replay', {
-        method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: bytes
+        method: 'POST',
+        headers: {'Content-Type': 'application/octet-stream'},
+        body: bytes,
+        signal: AbortSignal.timeout(30000)
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.id) throw new Error(result.error || 'Publishing is unavailable.');
+      if (!response.ok || !REPLAY_ID.test(result.id ?? '')) {
+        const notDeployed = response.status === 404 || response.status === 405 || response.ok;
+        throw new Error(result.error || (notDeployed ? 'The publishing API is unavailable on this site.' :
+          response.status === 413 ? 'Published replays must be 4 MiB or smaller.' :
+          'Publishing failed (HTTP ' + response.status + ').'));
+      }
       if (current !== generation) return;
       link.href = '/replay/' + result.id;
       link.textContent = link.href;
       link.hidden = false;
-      status('Replay published. Share this link with your friends.');
+      showPublishStatus('Replay published. Share this link with your friends.');
     } catch (error) {
-      if (current === generation) status(error.message);
+      if (current === generation) showPublishStatus(error.name === 'TimeoutError'
+        ? 'The upload timed out. Check your connection and try again.' : error.message);
     } finally {
       publishing = false;
       updatePublish();

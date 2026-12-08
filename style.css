@@ -51,3 +51,4 @@ figure{margin:1rem 0}figure img{display:block;width:100%;border:1px solid var(--
 .bridge-rows{max-height:min(20vh,10.5em);overflow:hidden}
 .bridge-row{overflow-wrap:anywhere}
 @media(max-width:480px){.replay-left-hud{inset:.5rem auto auto .5rem}.bridge-rows{max-height:6.5em}}
+#publish-status{flex-basis:100%;margin:0;color:#b9c9de}

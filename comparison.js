@@ -44,14 +44,13 @@ export function jumpSamples(replay) {
   const {frames, legacyPhase} = replay;
   return takeoffs(frames).map(tick => {
     const frame = frames[tick];
-    const previous = frames[tick - 1];
     const inputs = frames[Math.min(tick + (legacyPhase ? 1 : 0), frames.length - 1)].inputs;
     const mask = inputs ? inputs[0] | (legacyPhase && tick === frames.length - 1 ? 0 : inputs[1]) : 0;
     return {
       tick,
       momentum: momentum(frame.z),
-      yaw: previous.yaw,
-      pitch: previous.pitch,
+      yaw: frame.yaw,
+      pitch: frame.pitch,
       cps: inputs?.slice(6, 9),
       keys: inputs && ['W', 'S', 'A', 'D', 'Space', 'Sneak', 'Sprint', 'LMB', 'RMB', 'MMB']
         .filter((_, bit) => mask & (1 << bit))

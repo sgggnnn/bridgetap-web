@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {"source": "/replay", "destination": "/index.html"},
+    {"source": "/replay/:id", "destination": "/index.html"}
+  ]
+}

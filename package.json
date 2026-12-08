@@ -1,0 +1,22 @@
+{
+  "name": "bridgetap-web",
+  "version": "1.0.0",
+  "description": "Lecteur web de replays BridgeTap",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "minecraft-data": "^3.119.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

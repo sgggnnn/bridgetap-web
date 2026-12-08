@@ -21,4 +21,4 @@ Ouvre la page `/replay` pour lire un fichier local. La commande `npm run build` 
 
 Un replay publié reçoit une adresse `/replay/<id>`. Toute personne qui possède le lien peut lire le fichier. La publication accepte les archives `.btreplay` jusqu’à 4 Mio.
 
-Le code BridgeTap est sous licence [GPL-3.0-only](LICENSE). Les textures issues du pack Andesine et les bibliothèques tierces conservent leurs droits respectifs.
+Le code BridgeTap est sous licence [GPL-3.0-only](LICENSE). Les textures issues du pack « 1.14 Default Textures for 1.8 » et les bibliothèques tierces conservent leurs droits respectifs.

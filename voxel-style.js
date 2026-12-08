@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import blocks from './node_modules/minecraft-data/minecraft-data/data/pc/1.8/blocks.json';
 import collision from './node_modules/minecraft-data/minecraft-data/data/pc/1.8/blockCollisionShapes.json';
 
-import atlas from './andesine-tiles.json';
+import atlas from './texture-tiles.json';
 const names = new Map(blocks.map(block => [block.id, block.name]));
 const full = [[0, 0, 0, 1, 1, 1]];
 const dyes = [0xe8e5da, 0xd98024, 0xb64cc5, 0x669bd4, 0xe9ce3d, 0x7ab82e, 0xe08ba8, 0x45494b,
@@ -53,7 +53,7 @@ function blockFaces(name, data) {
   const sides = (side, top = side, bottom = top) => [side, side, top, bottom, side, side].map(tile);
   const dye = dyeNames[data];
   const plank = variant => 'planks_' + wood[variant];
-  if (name === 'grass') return sides('grass_side', 'grass_block_top', 'dirt');
+  if (name === 'grass') return sides('grass_side', 'grass_top', 'dirt');
   if (name === 'stone') return sides(stone[data] ?? 'stone');
   if (name === 'wool' || name === 'carpet') return sides('wool_colored_' + dye);
   if (name === 'stained_hardened_clay') return sides('hardened_clay_stained_' + dye);
@@ -91,7 +91,7 @@ function blockFaces(name, data) {
 }
 
 export function voxelTexture() {
-  const texture = new THREE.TextureLoader().load('/andesine/blocks.png');
+  const texture = new THREE.TextureLoader().load('/textures-1.14/blocks.png');
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.magFilter = texture.minFilter = THREE.NearestFilter;
   texture.generateMipmaps = false;

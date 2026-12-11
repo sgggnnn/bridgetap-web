@@ -13,28 +13,55 @@
   <meta property="og:image:alt" content="BridgeTap replay player">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#70e8da">
+  <link rel="icon" type="image/png" href="/bridgetap-logo.png">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/main.js"></script>
 </head>
 <body>
-  <header><a class="brand" href="/">Bridge<span>Tap</span></a><nav>
-    <a href="/replay">Replays</a><a href="https://discord.gg/7gYxewvgjD">Discord</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header><a class="brand" href="/" aria-label="BridgeTap home"><img src="/bridgetap-logo.png" alt="" width="40" height="40">Bridge<span>Tap</span></a><nav aria-label="Main navigation">
+    <a href="/#features-title">Features</a><a href="/#install-title">Install</a><a href="/replay">Replays</a><a href="https://discord.gg/7gYxewvgjD">Discord</a>
     <a href="https://github.com/sgggnnn/bridgetap">GitHub</a>
   </nav></header>
-  <main>
+  <main id="main">
     <section id="home">
-      <div class="hero">
-        <p class="eyebrow">CLIENT MOD · MINECRAFT 1.8.9</p>
-        <h1>Replay every jump.</h1>
-        <p>Record your bridging runs, review your block placements, and share replays with a link.</p>
-        <div class="actions"><a class="primary" href="/replay">Open a replay ↗</a>
-          <a class="secondary" href="https://github.com/sgggnnn/bridgetap/releases/latest">Download the mod</a></div>
+      <div class="hero-layout">
+        <div class="hero">
+          <p class="eyebrow"><span class="status-dot"></span> BUILT FOR MINECRAFT 1.8.9</p>
+          <h1>Every block.<br>Every jump.<br><span>Make it count.</span></h1>
+          <p class="hero-description">A better bridge starts with a closer look. Record your runs, find your rhythm, and see exactly where you can improve.</p>
+          <div class="actions">
+            <a class="primary" href="https://github.com/sgggnnn/bridgetap/releases/latest">Download BridgeTap <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href="/replay">Open a replay <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-note">Forge &amp; OneClient <span>·</span> Free camera &amp; first-person playback</p>
+        </div>
+        <figure class="hero-preview">
+          <div class="preview-top"><span><i class="status-dot"></i> REPLAY / IN GAME</span><span>BRIDGETAP</span></div>
+          <img src="/bridge.jpg" alt="BridgeTap's in-game replay interface showing a recorded Minecraft bridge" width="1280" height="720" fetchpriority="high">
+          <figcaption><span class="preview-icon" aria-hidden="true">↗</span><div><strong>A new perspective on every run.</strong><span>Replay your bridge. Understand your movement.</span></div></figcaption>
+        </figure>
       </div>
-      <figure><img src="/bridge.jpg" alt="A BridgeTap replay playing in Minecraft"><figcaption>The in-game BridgeTap replay player.</figcaption></figure>
+      <div class="platform-strip"><span>YOUR NEXT PERSONAL BEST STARTS HERE</span><span>Record <b>→</b> Review <b>→</b> Improve</span></div>
+      <section class="features" aria-labelledby="features-title">
+        <div class="section-heading"><p class="eyebrow">LESS GUESSWORK. MORE PROGRESS.</p><h2 id="features-title">Get to know your bridge.</h2><p>From the first placement to the final jump, the details make the difference.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-number">01 / REPLAY</span><div class="feature-symbol" aria-hidden="true">▷</div><h3>See the whole picture.</h3><p>Explore your recorded run with a free camera or jump into first-person view. Slow it down and inspect each tick.</p><a href="/replay">Explore the player <span aria-hidden="true">↗</span></a></article>
+          <article class="feature-card"><span class="feature-number">02 / ANALYZE</span><div class="feature-symbol" aria-hidden="true">⌁</div><h3>Find your next improvement.</h3><p>Review jump timing, coordinates, clicks and recorded inputs. Compare two replays side by side in the same scene.</p><a href="/replay">Compare your runs <span aria-hidden="true">↗</span></a></article>
+          <article class="feature-card"><span class="feature-number">03 / SHARE</span><div class="feature-symbol" aria-hidden="true">↗</div><h3>A run worth sharing.</h3><p>Open a .btreplay file right in your browser. Publish it when you're ready and share an interactive replay with a link.</p><a href="/replay">Open your replay <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+      <section class="installation" aria-labelledby="install-title">
+        <div class="section-heading"><p class="eyebrow">FROM DOWNLOAD TO YOUR FIRST REPLAY</p><h2 id="install-title">Three steps. Then jump.</h2></div>
+        <div class="install-grid"><article><span>01</span><h3>Pick your edition.</h3><p>Download the Forge 1.8.9 or OneClient / Ornithe edition from the GitHub release assets.</p><a href="https://github.com/sgggnnn/bridgetap/releases/latest">Get the mod ↗</a></article><article><span>02</span><h3>Drop it in. Launch.</h3><p>Place the JAR in your instance’s mods folder, replace any older BridgeTap version, and launch Minecraft with the matching loader.</p></article><article><span>03</span><h3>Make your first run.</h3><p>Press B to open your replay library. Review your recorded run in game, or export a .btreplay file to open here.</p></article></div>
+      </section>
+      <section class="mod-details" aria-labelledby="mod-title"><div class="section-heading"><p class="eyebrow">MORE THAN A REPLAY PLAYER</p><h2 id="mod-title">Your practice, upgraded.</h2></div><div class="detail-grid"><article><h3>Live bridge HUD</h3><p>Track jump coordinates, axis deltas, ticks, turns and gain. Customize colors and position with the visual HUD editor.</p></article><article><h3>A library for your progress</h3><p>Organize recordings with folders, favorites, filters and bookmarks. Follow your progress with persistent statistics.</p></article><article><h3>Make it your own</h3><p>Practice with island presets, customize block appearances, and save keybind profiles for your setup.</p></article><article><h3>Keep the highlight</h3><p>Export replay videos in game. Optional native tools enable Windows clips and audio recording.</p></article></div><a class="text-link" href="https://github.com/sgggnnn/bridgetap#readme">Full documentation &amp; compatibility details ↗</a></section>
+      <section class="creator" aria-labelledby="creator-title"><img src="/bridgetap-logo.png" alt="BridgeTap logo" width="112" height="112" loading="lazy"><div><p class="eyebrow">MEET THE CREATOR</p><h2 id="creator-title">Made by <a href="https://github.com/sgggnnn">sgggnnn ↗</a></h2><p>BridgeTap is developed by sgggnnn and shared on GitHub. Explore the code, follow development, report a bug, or join the community.</p><div class="actions"><a class="secondary" href="https://github.com/sgggnnn/bridgetap">View the GitHub project ↗</a><a class="text-link" href="https://discord.gg/7gYxewvgjD">Join the Discord ↗</a></div></div></section>
+      <section class="getting-started" aria-labelledby="start-title"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2 id="start-title">Your bridge. A closer look.</h2><p>Install BridgeTap for Minecraft 1.8.9 to record your runs.<br>Already have a recording? Open it in the browser.</p></div><a class="primary" href="/replay">Let's replay <span aria-hidden="true">→</span></a></section>
     </section>
     <section id="replay" hidden>
-      <h1>Replay player</h1>
-      <label class="upload">Open a .btreplay file <input type="file" id="file" accept=".btreplay"></label>
+      <div class="replay-heading"><p class="eyebrow">THE DETAILS MAKE THE DIFFERENCE</p><h1>Replay studio<span>.</span></h1><p>Slow it down. Change your perspective. Find your next improvement.</p></div>
+      <label class="upload"><span class="upload-icon" aria-hidden="true">↑</span><strong>Open your replay</strong><span>Choose a .btreplay file to get started</span><input type="file" id="file" accept=".btreplay" aria-label="Choose a BridgeTap replay"><small>Up to 10 MiB · Played locally until you choose to publish</small></label>
       <p id="status" role="status"></p>
       <div id="player" hidden>
         <div class="viewport" id="replay-viewport">
@@ -114,7 +141,7 @@
               <tbody id="comparison-data"></tbody></table>
             <output id="comparison-distance"></output>
             <details><summary>Compare jumps</summary>
-              <p class="hint">Momentum is the three decimal digits of Z at takeoff. CPS, key presses, yaw, and pitch are sampled at takeoff.</p>
+              <p class="hint">Momentum is the three decimal digits of Z at takeoff. CPS, key presses, yaw, and pitch are sampled on the jump tick.</p>
               <div class="jump-table">
                 <table><thead><tr><th scope="col">Jump</th><th scope="col">A time</th><th scope="col">B time</th><th scope="col">Time difference B − A</th>
                   <th scope="col">Momentum (Z)</th><th scope="col">CPS (L / R / M)</th><th scope="col">Yaw / pitch at takeoff</th><th scope="col">Keys at takeoff</th></tr></thead>
@@ -138,5 +165,6 @@
       </div>
     </section>
   </main>
+  <footer><a class="brand" href="/" aria-label="BridgeTap home"><img src="/bridgetap-logo.png" alt="" width="40" height="40">Bridge<span>Tap</span></a><p>Built for the next jump.</p><a href="https://github.com/sgggnnn/bridgetap">Open source <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
